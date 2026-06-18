@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://startupos.local/schemas/step8/research-report.schema.json",
+  "title": "ResearchReport",
+  "description": "Structured research report produced by the Step 8 generator. Matches the ResearchReport contract in step0-foundation/foundation.md (0.6) and contracts.json. This schema describes the MODEL OUTPUT object (the JSON the LLM returns via tool use). The server adds id / startup_id / created_at and the report_mode/model audit fields before persisting to the research_reports table; those server-owned fields are listed under x-server-owned-fields and are NOT part of the model's output contract.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "research_type",
+    "research_question",
+    "key_findings",
+    "sources",
+    "confidence",
+    "contradictions_unknowns",
+    "implications",
+    "recommended_next_action",
+    "proposed_memory_updates"
+  ],
+  "properties": {
+    "research_type": {
+      "description": "The bounded category of research. Fixed enum from contracts.json ResearchType.",
+      "type": "string",
+      "enum": [
+        "market_map",
+        "customer_segment",
+        "competitor",
+        "pricing",
+        "channel",
+        "technical_feasibility"
+      ]
+    },
+    "research_question": {
+      "description": "The single bounded question this report answers, restated by the model in its own words. One question, not a brief of many.",
+      "type": "string",
+      "minLength": 12,
+      "maxLength": 400
+    },
+    "key_findings": {
+      "description": "The substantive findings. Each item is one self-contained finding written as a complete sentence. In knowledge-only MVP mode these are general/structural claims, never invented specifics (no fake numbers, named companies as fact, or quoted statistics).",
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 12,
+      "items": {
+        "type": "string",
+        "minLength": 12,
+        "maxLength": 600
+      }
+    },
+    "sources": {
+      "description": "Provenance for the findings. In knowledge-only MVP mode every entry MUST be self-labeled as model knowledge using the prefix 'Model knowledge:' (e.g. 'Model knowledge: general SaaS pricing patterns'). NEVER fabricate URLs, citations, page numbers, dates, or author names. An empty list is allowed and is preferable to invented sources.",
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 20,
+      "items": {
+        "type": "string",
+        "minLength": 3,
+        "maxLength": 300
+      }
+    },
+    "confidence": {
+      "description": "Honest confidence in the findings. In knowledge-only MVP mode this MUST be 'low' or 'medium' (never 'high'), because there is no live evidence behind the report. The server enforces this cap.",
+      "type": "string",
+      "enum": ["low", "medium", "high"]
+    },
+    "contradictions_unknowns": {
+      "description": "What is uncertain, conflicting, or could not be determined from model knowledge alone. This is a required honesty surface and must be non-empty for a knowledge-only report.",
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 12,
+      "items": {
+        "type": "string",
+        "minLength": 8,
+        "maxLength": 500
+      }
+    },
+    "implications": {
+      "description": "What the findings mean specifically for THIS startup, grounded in the founder context that was supplied. Generic implications that ignore the startup's stage/ICP/problem are not acceptable.",
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 10,
+      "items": {
+        "type": "string",
+        "minLength": 12,
+        "maxLength": 600
+      }
+    },
+    "recommended_next_action": {
+      "description": "The single most useful next move, phrased so it can become a task or a decision in the operating system. Should bias toward generating real evidence (e.g. customer contact, an experiment) rather than more desk research.",
+      "type": "string",
+      "minLength": 12,
+      "maxLength": 600
+    },
+    "proposed_memory_updates": {
+      "description": "Durable facts about the startup that the founder may approve into memory_items. Each item is one fact written so it stands alone out of context. These are PROPOSED only; nothing is written to memory without founder approval. Keep to genuinely durable facts (profile/preference/constraint/learning), not transient findings.",
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 10,
+      "items": {
+        "type": "string",
+        "minLength": 8,
+        "maxLength": 400
+      }
+    }
+  },
+  "x-server-owned-fields": {
+    "$comment": "These fields are added by the server before INSERT into research_reports and are NOT produced by the model. Listed here so the route and DB columns stay in sync with the foundation schema.",
+    "id": "uuid (default gen_random_uuid())",
+    "startup_id": "uuid, FK startup_profiles.id, derived from the authenticated founder — never trusted from the client",
+    "created_at": "timestamptz default now()",
+    "report_mode": "text enum ('knowledge_only' | 'web_search'); MVP always 'knowledge_only'",
+    "model": "text, e.g. 'claude-sonnet-4-6' — recorded for auditability",
+    "status": "text enum ('generated' | 'applied' | 'dismissed'); lifecycle of feedback into the OS"
+  },
+  "x-guardrails": [
+    "Do not fabricate sources. Prefix every source with 'Model knowledge:' in knowledge-only mode; an empty sources[] is acceptable.",
+    "Cap confidence at 'medium' in knowledge-only mode; the server rejects/clamps 'high'.",
+    "contradictions_unknowns must be non-empty (you never know everything from model knowledge alone).",
+    "key_findings must not invent specific statistics, named-company facts, dates, or quotes presented as verified.",
+    "implications must reference the supplied founder context, not be generic.",
+    "Evidence created from this report (in the apply step) is capped at strength 1-2 on the 1..9 ladder (opinion / founder intuition) and must never be presented as customer-validated."
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://startupos.local/schemas/diagnosis-output.schema.json",
+  "title": "DiagnosisOutput",
+  "$comment": "Model-facing tool/JSON-schema output for the step4 diagnostician (Claude Opus). This is the GENERATED SUBSET of the DiagnosisResult contract (foundation 0.6 / contracts.json) — it deliberately OMITS id, startup_id, and created_at, which are server-assigned on persist. The route validates this output with zod, then wraps it with id/startup_id/created_at before writing the `diagnoses` row, so the persisted row matches DiagnosisResult exactly. NOTE: structured outputs / strict tool use do NOT support numeric range keywords (minimum/maximum/multipleOf) or string length keywords — they are stripped by the SDK. Therefore `confidence` (0..1) and `stage_scores` values (0..1) are typed as `number` here and bounds are enforced in the zod layer (DiagnosisOutputSchema) and the deterministic guardrail post-check. additionalProperties is false everywhere (required by structured outputs).",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "current_stage": {
+      "type": "string",
+      "description": "The single stage the startup is currently in, judged by evidence quality (not founder enthusiasm). Must be one of the five canonical stage identifiers.",
+      "enum": [
+        "idea_verification",
+        "customer_problem_fit",
+        "problem_solution_fit",
+        "product_market_fit",
+        "transition_to_scale"
+      ]
+    },
+    "confidence": {
+      "type": "number",
+      "description": "Confidence in the current_stage decision, from 0 to 1. Lower it when evidence is thin, contradictory, or self-reported without behavioral/financial proof. Bounds (0..1) are enforced server-side in zod and clamped by the guardrail; do not rely on the schema to enforce the range."
+    },
+    "confidence_rationale": {
+      "type": "string",
+      "description": "1-3 sentences explaining why this confidence level, grounded in the specific evidence present or missing. Reference the evidence-strength ladder where relevant."
+    },
+    "weakest_evidence": {
+      "type": "string",
+      "description": "The single most important piece of evidence that is missing or weak for the claimed stage — the thing that, if disproven or absent, most threatens the diagnosis."
+    },
+    "riskiest_assumption": {
+      "type": "string",
+      "description": "The riskiest untested assumption right now, stated as a falsifiable claim about customer/problem/solution/channel/pricing/retention. Also written verbatim into the `assumptions` table by the route."
+    },
+    "next_milestone": {
+      "type": "string",
+      "description": "The one concrete, evidence-defined milestone that would move the startup forward (e.g. 'Complete 15 problem interviews with high-fit SaaS founders and find a repeated, unprompted pain in >=10 of them')."
+    },
+    "do_next": {
+      "type": "array",
+      "description": "2-5 concrete next actions tied to testing the riskiest assumption and reaching the next milestone. Imperative, specific, stage-appropriate. No premature scaling/building.",
+      "items": {
+        "type": "string"
+      }
+    },
+    "do_not_do_yet": {
+      "type": "array",
+      "description": "2-5 things that are premature for this stage and should be explicitly avoided now (e.g. 'Do not build advanced billing/automation', 'Do not run paid acquisition'). Always present — the product must tell founders what NOT to do yet (foundation 0.9).",
+      "items": {
+        "type": "string"
+      }
+    },
+    "stage_scores": {
+      "type": "object",
+      "description": "Optional transparency: a 0..1 score per stage indicating how well the evidence fits each stage. The highest should correspond to current_stage. Values' 0..1 bounds are enforced in zod, not here.",
+      "additionalProperties": false,
+      "properties": {
+        "idea_verification": { "type": "number" },
+        "customer_problem_fit": { "type": "number" },
+        "problem_solution_fit": { "type": "number" },
+        "product_market_fit": { "type": "number" },
+        "transition_to_scale": { "type": "number" }
+      },
+      "required": [
+        "idea_verification",
+        "customer_problem_fit",
+        "problem_solution_fit",
+        "product_market_fit",
+        "transition_to_scale"
+      ]
+    }
+  },
+  "required": [
+    "current_stage",
+    "confidence",
+    "confidence_rationale",
+    "weakest_evidence",
+    "riskiest_assumption",
+    "next_milestone",
+    "do_next",
+    "do_not_do_yet"
+  ]
+}

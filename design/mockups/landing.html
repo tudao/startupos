@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AI Startup OS — Know where your startup is. Know what to do next.</title>
+<meta name="description" content="A stage-based AI operating system for SaaS founders. It diagnoses your stage from evidence, names your riskiest assumption and next step, and keeps your whole operating context — while you own every call." />
+
+<!-- ===== MASTER.md §12 starter: Tailwind CDN + fonts + tokens ===== -->
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<script>
+tailwind.config = { theme: { extend: {
+  colors: {
+    ai:{400:'#3B8CFF',500:'#0071E3',600:'#0058B8'}, bridge:'#6B6BFF',
+    human:{400:'#C8923A',500:'#B97E22',600:'#9C6914'},
+    canvas:'#FFFFFF', surface:'#FFFFFF',
+    bg2:'#FAFAFC', bg3:'#F4F5F8', line:'#E7E8EE', line2:'#D6D8E0',
+    ink:'#15161B', muted:'#5B5E6B', faint:'#8A8D99',
+    success:'#1A9E5E', danger:'#D7263D',
+    tintblue:'#F1F6FE', tintgold:'#FBF4E7',
+  },
+  fontFamily:{ sans:['Inter','system-ui','sans-serif'], mono:['"JetBrains Mono"','monospace'] },
+  borderRadius:{ DEFAULT:'16px', sm:'10px', lg:'20px' },
+  boxShadow:{ soft:'0 1px 2px rgba(20,22,30,.04),0 12px 32px -20px rgba(20,22,30,.18)',
+              lift:'0 2px 4px rgba(20,22,30,.05),0 24px 56px -24px rgba(20,22,30,.20)' },
+  transitionTimingFunction:{ brand:'cubic-bezier(.22,.61,.36,1)' },
+}}}
+</script>
+<style>
+  html{scroll-behavior:smooth}
+  body{font-feature-settings:"cv11","ss01";-webkit-font-smoothing:antialiased}
+  .grad-text{background:linear-gradient(120deg,#0071E3,#6B6BFF 55%,#B97E22 120%);
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  /* scroll reveal */
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s var(--tw-ease,cubic-bezier(.22,.61,.36,1)),transform .7s cubic-bezier(.22,.61,.36,1)}
+  .reveal.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .reveal{opacity:1!important;transform:none!important;transition:none!important}
+    *{transition:none!important;animation:none!important}
+  }
+</style>
+</head>
+<body class="font-sans text-ink bg-canvas text-[16px] leading-relaxed antialiased">
+
+<!-- scroll progress (brand gradient — the one expressive moment) -->
+<div id="bar" class="fixed top-0 left-0 h-[3px] w-0 z-[60]" style="background:linear-gradient(120deg,#0071E3,#6B6BFF)"></div>
+
+<!-- ============ NAV ============ -->
+<nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-lg backdrop-saturate-150 border-b border-line">
+  <div class="max-w-[1180px] mx-auto px-6 h-[62px] flex items-center justify-between">
+    <a href="#" class="flex items-center gap-2.5 font-bold tracking-tight text-[17px]" aria-label="AI Startup OS home">
+      <span class="w-7 h-7 rounded-[7px] grid place-items-center text-white font-extrabold text-[15px]" style="background:linear-gradient(135deg,#0071E3,#6B6BFF)">A</span>
+      AI Startup OS
+    </a>
+    <div class="flex items-center gap-7">
+      <a href="#stages" class="hidden md:block text-muted text-[14.5px] font-medium hover:text-ink transition-colors">The 5 stages</a>
+      <a href="#features" class="hidden md:block text-muted text-[14.5px] font-medium hover:text-ink transition-colors">Product</a>
+      <a href="#loop" class="hidden md:block text-muted text-[14.5px] font-medium hover:text-ink transition-colors">The loop</a>
+      <a href="#pricing" class="hidden md:block text-muted text-[14.5px] font-medium hover:text-ink transition-colors">Pricing</a>
+      <a href="#" class="hidden sm:inline-flex items-center text-[15px] font-semibold px-4 py-2.5 rounded-sm border border-line2 hover:border-ink transition-colors cursor-pointer">Sign in</a>
+      <a href="#start" class="inline-flex items-center gap-2 text-[15px] font-semibold px-5 py-2.5 rounded-sm bg-ai-500 text-white hover:bg-ai-600 hover:-translate-y-px hover:shadow-soft transition-all duration-200 ease-brand cursor-pointer">Start free diagnosis</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="pt-[72px] pb-12">
+  <div class="max-w-[1180px] mx-auto px-6">
+    <div class="grid lg:grid-cols-[.92fr_1.08fr] gap-12 items-center">
+      <!-- copy -->
+      <div>
+        <span class="font-mono text-[12px] tracking-[.12em] uppercase text-ai-600 font-medium">An AISHI Lab product · Empower, not replace</span>
+        <h1 class="text-[clamp(36px,4.7vw,57px)] leading-[1.04] tracking-[-.03em] font-extrabold mt-4">
+          Know where your startup is.<br><span class="grad-text">Know what to do next.</span>
+        </h1>
+        <p class="text-[19px] text-muted mt-5 max-w-[46ch]">
+          A stage-based operating system for SaaS founders. It diagnoses your real stage
+          from <strong class="text-ink font-semibold">evidence</strong>, names your riskiest
+          assumption and the next step — and tells you what to skip for now. You own every call.
+        </p>
+        <div class="flex gap-3 mt-7 flex-wrap" id="start">
+          <a href="#" class="inline-flex items-center gap-2 text-[16px] font-semibold px-6 py-3 rounded-sm bg-ai-500 text-white hover:bg-ai-600 hover:-translate-y-px hover:shadow-soft transition-all duration-200 ease-brand cursor-pointer">
+            Run my free diagnosis
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a href="#features" class="inline-flex items-center text-[16px] font-semibold px-6 py-3 rounded-sm bg-white border border-line2 hover:border-ink transition-colors cursor-pointer">Explore the cockpit</a>
+        </div>
+        <div class="flex gap-5 mt-6 flex-wrap text-[13.5px] text-faint">
+          <span class="flex items-center gap-1.5"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#1A9E5E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> No credit card</span>
+          <span class="flex items-center gap-1.5"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#1A9E5E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> 10-minute health check</span>
+          <span class="flex items-center gap-1.5"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#1A9E5E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Your data stays yours</span>
+        </div>
+      </div>
+
+      <!-- BENTO COCKPIT (MASTER §4 hero pattern) -->
+      <div class="grid grid-cols-2 gap-3.5" aria-label="The founder cockpit preview">
+        <!-- stage tile -->
+        <div class="bg-bg2 border border-line rounded p-[18px]">
+          <div class="font-mono text-[10.5px] tracking-[.1em] uppercase text-faint mb-3">Stage</div>
+          <div class="flex gap-1.5 items-end h-[46px] mb-2.5">
+            <i class="flex-1 rounded-t bg-ai-500" style="height:40%"></i>
+            <i class="flex-1 rounded-t bg-bridge" style="height:62%"></i>
+            <i class="flex-1 rounded-t bg-line2" style="height:74%"></i>
+            <i class="flex-1 rounded-t bg-line2" style="height:86%"></i>
+            <i class="flex-1 rounded-t bg-line2" style="height:100%"></i>
+          </div>
+          <h4 class="text-[16px] tracking-tight font-semibold">Customer–Problem Fit</h4>
+          <div class="text-[13px] text-muted">Stage 2 of 5</div>
+        </div>
+        <!-- confidence tile -->
+        <div class="bg-bg2 border border-line rounded p-[18px]">
+          <div class="font-mono text-[10.5px] tracking-[.1em] uppercase text-faint mb-3 flex items-center gap-2">
+            Confidence
+            <span class="font-mono text-[10px] tracking-wide uppercase px-2 py-0.5 rounded-full bg-tintblue text-ai-600 font-semibold normal-case">AI scored</span>
+          </div>
+          <div class="text-[30px] font-extrabold tracking-[-.02em] leading-none">46<span class="text-[13px] font-semibold text-muted ml-1">/100</span></div>
+          <div class="h-1.5 rounded-full bg-line2 overflow-hidden my-2.5"><span class="block h-full bg-ai-500 rounded-full" style="width:46%"></span></div>
+          <div class="text-[13px] text-muted">Weak — scored from evidence, not enthusiasm.</div>
+        </div>
+        <!-- riskiest assumption (span 2) -->
+        <div class="col-span-2 bg-bg2 border border-line rounded p-[18px]">
+          <div class="font-mono text-[10.5px] tracking-[.1em] uppercase text-faint mb-2.5 flex items-center gap-2">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 9v4M12 17h.01M10.3 3.9 2 18a2 2 0 0 0 1.7 3h16.6A2 2 0 0 0 22 18L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+            Riskiest assumption
+            <span class="font-mono text-[10px] tracking-wide uppercase px-2 py-0.5 rounded-full bg-tintgold text-human-600 font-semibold normal-case">your call</span>
+          </div>
+          <div class="border-l-[3px] border-human-500 bg-tintgold/60 pl-3.5 py-2.5 rounded-r-sm text-[13.5px]">
+            “SaaS founders will <b class="text-human-600">pay</b> for stage diagnosis.” You're
+            getting compliments, not commitment. <b class="text-human-600">Next milestone:</b>
+            15 problem interviews before any build.
+          </div>
+        </div>
+        <!-- evidence (span 2) -->
+        <div class="col-span-2 bg-bg2 border border-line rounded p-[18px]">
+          <div class="font-mono text-[10.5px] tracking-[.1em] uppercase text-faint mb-3">Evidence repository</div>
+          <div class="flex flex-col gap-2.5">
+            <div class="flex items-center gap-2.5 text-[13.5px]">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#1A9E5E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+              8 problem interviews logged
+              <span class="ml-auto font-mono text-[10px] tracking-wide uppercase px-2 py-0.5 rounded-full bg-tintblue text-ai-600 font-semibold">AI summary</span>
+            </div>
+            <div class="flex items-center gap-2.5 text-[13.5px]">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#1A9E5E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+              Repeated pain language detected
+              <span class="ml-auto font-mono text-[10px] tracking-wide uppercase px-2 py-0.5 rounded-full bg-tintblue text-ai-600 font-semibold">AI signal</span>
+            </div>
+            <div class="flex items-center gap-2.5 text-[13.5px]">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#B97E22" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg>
+              Willingness-to-pay: not yet proven
+              <span class="ml-auto font-mono text-[10px] tracking-wide uppercase px-2 py-0.5 rounded-full bg-tintgold text-human-600 font-semibold">verify</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ PROOF STRIP ============ -->
+<section class="py-7 bg-bg3 border-y border-line">
+  <div class="max-w-[1180px] mx-auto px-6 flex items-center gap-x-8 gap-y-2.5 justify-center flex-wrap">
+    <span class="font-mono text-[11px] tracking-[.13em] uppercase text-faint">Synthesized from</span>
+    <span class="font-semibold text-muted text-[14.5px]">Lean Startup</span>
+    <span class="font-semibold text-muted text-[14.5px]">The Mom Test</span>
+    <span class="font-semibold text-muted text-[14.5px]">Jobs-to-be-Done</span>
+    <span class="font-semibold text-muted text-[14.5px]">Lean Analytics</span>
+    <span class="font-semibold text-muted text-[14.5px]">Disciplined Entrepreneurship</span>
+    <span class="font-semibold text-muted text-[14.5px]">Obviously Awesome</span>
+  </div>
+</section>
+
+<!-- ============ POSITIONING / CONTRAST ============ -->
+<section class="py-[84px]" id="features">
+  <div class="max-w-[1180px] mx-auto px-6">
+    <div class="max-w-[62ch] reveal">
+      <span class="font-mono text-[12px] tracking-[.12em] uppercase text-ai-600 font-medium">Why founders switch</span>
+      <h2 class="text-[clamp(26px,3.4vw,38px)] tracking-[-.025em] leading-[1.12] mt-3 font-bold">Idea scorers give you a verdict. This gives you an operating system.</h2>
+      <p class="text-muted mt-3.5 text-[17px]">You don't need another business plan, pitch deck, or one-off idea score. You need a persistent
+        system that knows your stage, your evidence, what's weakest, and what to do next — and remembers it all.</p>
+    </div>
+    <div class="grid md:grid-cols-2 gap-4 mt-11">
+      <!-- most tools -->
+      <div class="rounded-lg border border-line p-7 bg-bg2 reveal">
+        <div class="font-mono text-[11px] tracking-[.1em] uppercase text-faint mb-4">Most tools</div>
+        <ul class="space-y-3 text-[15px] text-muted">
+          <li class="flex gap-2.5"><svg width="18" height="18" class="flex-none mt-0.5" viewBox="0 0 24 24" fill="none" stroke="#8A8D99" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg> Score your idea once, then go quiet</li>
+          <li class="flex gap-2.5"><svg width="18" height="18" class="flex-none mt-0.5" viewBox="0 0 24 24" fill="none" stroke="#8A8D99" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg> Generate a plan you'll never reopen</li>
+          <li class="flex gap-2.5"><svg width="18" height="18" class="flex-none mt-0.5" viewBox="0 0 24 24" fill="none" stroke="#8A8D99" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg> Treat enthusiasm as evidence</li>
+          <li class="flex gap-2.5"><svg width="18" height="18" class="flex-none mt-0.5" viewBox="0 0 24 24" fill="none" stroke="#8A8D99" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg> Forget everything between sessions</li>
+        </ul>
+      </div>
+      <!-- AI Startup OS -->
+      <div class="rounded-lg border border-ai-500/30 p-7 bg-tintblue reveal">
+        <div class="font-mono text-[11px] tracking-[.1em] uppercase text-ai-600 mb-4">AI Startup OS</div>
+        <ul class="space-y-3 text-[15px] text-ink">
+          <li class="flex gap-2.5"><svg width="18" height="18" class="flex-none mt-0.5" viewBox="0 0 24 24" fill="none" stroke="#0071E3" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Re-diagnoses your stage as evidence arrives</li>
+          <li class="flex gap-2.5"><svg width="18" height="18" class="flex-none mt-0.5" viewBox="0 0 24 24" fill="none" stroke="#0071E3" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Surfaces one riskiest assumption + next step</li>
+          <li class="flex gap-2.5"><svg width="18" height="18" class="flex-none mt-0.5" viewBox="0 0 24 24" fill="none" stroke="#0071E3" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Scores confidence from evidence strength</li>
+          <li class="flex gap-2.5"><svg width="18" height="18" class="flex-none mt-0.5" viewBox="0 0 24 24" fill="none" stroke="#0071E3" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Keeps your whole operating context, for good</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ THE 5 STAGES (the spine) ============ -->
+<section class="py-[84px] bg-bg3 border-y border-line" id="stages">
+  <div class="max-w-[1180px] mx-auto px-6">
+    <div class="max-w-[60ch] reveal">
+      <span class="font-mono text-[12px] tracking-[.12em] uppercase text-ai-600 font-medium">The spine</span>
+      <h2 class="text-[clamp(26px,3.4vw,38px)] tracking-[-.025em] leading-[1.12] mt-3 font-bold">Five stages. Each with its own question — and the evidence that clears it.</h2>
+      <p class="text-muted mt-3.5 text-[17px]">You can't fake your way to the next stage. Each gate needs real proof, and the system
+        scores you on the strength of it.</p>
+    </div>
+
+    <!-- stage rail -->
+    <ol class="grid md:grid-cols-5 gap-3.5 mt-11">
+      <li class="bg-white border border-line rounded p-5 reveal">
+        <div class="flex items-center gap-2 mb-3"><span class="w-7 h-7 rounded-full bg-ai-500 text-white grid place-items-center text-[13px] font-bold font-mono">1</span><span class="font-mono text-[10px] uppercase tracking-wide text-faint">Cleared</span></div>
+        <h3 class="text-[16px] font-semibold tracking-tight">Idea Verification</h3>
+        <p class="text-[13.5px] text-muted mt-1.5">Is this worth exploring?</p>
+        <p class="text-[12.5px] text-faint mt-2.5 leading-snug">Needs: clear ICP, problem hypothesis, alternatives, market logic.</p>
+      </li>
+      <li class="bg-white border-2 border-bridge rounded p-5 shadow-soft reveal">
+        <div class="flex items-center gap-2 mb-3"><span class="w-7 h-7 rounded-full bg-bridge text-white grid place-items-center text-[13px] font-bold font-mono">2</span><span class="font-mono text-[10px] uppercase tracking-wide text-bridge font-semibold">You are here</span></div>
+        <h3 class="text-[16px] font-semibold tracking-tight">Customer–Problem Fit</h3>
+        <p class="text-[13.5px] text-muted mt-1.5">Is the problem real, painful, frequent?</p>
+        <p class="text-[12.5px] text-faint mt-2.5 leading-snug">Needs: interview clusters, repeated pain, current workaround, urgency.</p>
+      </li>
+      <li class="bg-white border border-line rounded p-5 reveal">
+        <div class="flex items-center gap-2 mb-3"><span class="w-7 h-7 rounded-full bg-bg3 border border-line2 text-faint grid place-items-center text-[13px] font-bold font-mono">3</span></div>
+        <h3 class="text-[16px] font-semibold tracking-tight">Problem–Solution Fit</h3>
+        <p class="text-[13.5px] text-muted mt-1.5">Does the solution match the progress they want?</p>
+        <p class="text-[12.5px] text-faint mt-2.5 leading-snug">Needs: demo feedback, commitment, objections, pricing signal.</p>
+      </li>
+      <li class="bg-white border border-line rounded p-5 reveal">
+        <div class="flex items-center gap-2 mb-3"><span class="w-7 h-7 rounded-full bg-bg3 border border-line2 text-faint grid place-items-center text-[13px] font-bold font-mono">4</span></div>
+        <h3 class="text-[16px] font-semibold tracking-tight">Product–Market Fit</h3>
+        <p class="text-[13.5px] text-muted mt-1.5">Are users adopting, returning, paying?</p>
+        <p class="text-[12.5px] text-faint mt-2.5 leading-snug">Needs: activation, retention, conversion, usage, revenue.</p>
+      </li>
+      <li class="bg-white border border-line rounded p-5 reveal">
+        <div class="flex items-center gap-2 mb-3"><span class="w-7 h-7 rounded-full bg-bg3 border border-line2 text-faint grid place-items-center text-[13px] font-bold font-mono">5</span></div>
+        <h3 class="text-[16px] font-semibold tracking-tight">Transition to Scale</h3>
+        <p class="text-[13.5px] text-muted mt-1.5">Can growth be repeatable and profitable?</p>
+        <p class="text-[12.5px] text-faint mt-2.5 leading-snug">Needs: repeatable channel, unit economics, retention, operations.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ FEATURE DEEP-DIVES ============ -->
+<section class="py-[88px]">
+  <div class="max-w-[1180px] mx-auto px-6 space-y-24">
+
+    <!-- 1. Evidence-graded confidence -->
+    <div class="grid lg:grid-cols-2 gap-12 items-center">
+      <div class="reveal">
+        <span class="font-mono text-[12px] tracking-[.12em] uppercase text-ai-600 font-medium">Diagnose</span>
+        <h2 class="text-[clamp(24px,3vw,32px)] tracking-[-.02em] leading-tight mt-3 font-bold">Confidence scored from evidence — not from how excited you feel.</h2>
+        <p class="text-muted mt-4 text-[16px]">An opinion isn't an interview. A compliment isn't a payment. The system grades every
+          piece of proof on a 9-level strength ladder and scores your stage from the real weight of it.</p>
+        <ul class="mt-5 space-y-2.5 text-[14.5px] text-muted">
+          <li class="flex gap-2.5"><svg width="18" height="18" class="flex-none mt-0.5" viewBox="0 0 24 24" fill="none" stroke="#0071E3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Weak evidence + high confidence gets flagged, not rewarded</li>
+          <li class="flex gap-2.5"><svg width="18" height="18" class="flex-none mt-0.5" viewBox="0 0 24 24" fill="none" stroke="#0071E3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Every claim links back to its source</li>
+        </ul>
+      </div>
+      <!-- evidence strength ladder -->
+      <div class="rounded-lg border border-line bg-bg2 p-7 shadow-soft reveal">
+        <div class="font-mono text-[11px] tracking-[.1em] uppercase text-faint mb-4">Evidence strength ladder</div>
+        <div class="space-y-2">
+          <div class="flex items-center gap-3"><span class="font-mono text-[11px] text-faint w-4">1</span><div class="flex-1 h-2 rounded-full bg-line2" style="width:18%"></div><span class="text-[13px] text-muted">Opinion</span></div>
+          <div class="flex items-center gap-3"><span class="font-mono text-[11px] text-faint w-4">3</span><div class="flex-1 h-2 rounded-full bg-ai-400" style="width:34%"></div><span class="text-[13px] text-muted">Anecdote</span></div>
+          <div class="flex items-center gap-3"><span class="font-mono text-[11px] text-faint w-4">4</span><div class="flex-1 h-2 rounded-full bg-ai-400" style="width:46%"></div><span class="text-[13px] text-muted">Interview pattern</span></div>
+          <div class="flex items-center gap-3"><span class="font-mono text-[11px] text-faint w-4">5</span><div class="flex-1 h-2 rounded-full bg-ai-500" style="width:58%"></div><span class="text-[13px] text-muted">Behavioral signal</span></div>
+          <div class="flex items-center gap-3"><span class="font-mono text-[11px] text-faint w-4">7</span><div class="flex-1 h-2 rounded-full bg-ai-500" style="width:76%"></div><span class="text-[13px] text-muted">Payment / signed intent</span></div>
+          <div class="flex items-center gap-3"><span class="font-mono text-[11px] text-faint w-4">9</span><div class="flex-1 h-2 rounded-full bg-ai-600" style="width:96%"></div><span class="text-[13px] text-ink font-medium">Repeatable economics</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Riskiest assumption + warning engine -->
+    <div class="grid lg:grid-cols-2 gap-12 items-center">
+      <!-- warnings panel (visual first on lg) -->
+      <div class="rounded-lg border border-line bg-bg2 p-7 shadow-soft order-2 lg:order-1 reveal">
+        <div class="font-mono text-[11px] tracking-[.1em] uppercase text-faint mb-4 flex items-center gap-2">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#B97E22" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01M10.3 3.9 2 18a2 2 0 0 0 1.7 3h16.6A2 2 0 0 0 22 18L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+          What the system watches for
+        </div>
+        <div class="space-y-2.5">
+          <div class="flex items-center gap-2.5 text-[13.5px] border-l-[3px] border-human-500 bg-tintgold/50 pl-3 py-2 rounded-r-sm">Building before the problem is validated</div>
+          <div class="flex items-center gap-2.5 text-[13.5px] border-l-[3px] border-human-500 bg-tintgold/50 pl-3 py-2 rounded-r-sm">Compliments, but no commitment</div>
+          <div class="flex items-center gap-2.5 text-[13.5px] border-l-[3px] border-human-500 bg-tintgold/50 pl-3 py-2 rounded-r-sm">Weak evidence held with high confidence</div>
+          <div class="flex items-center gap-2.5 text-[13.5px] border-l-[3px] border-human-500 bg-tintgold/50 pl-3 py-2 rounded-r-sm">Investing in infrastructure too early</div>
+          <div class="flex items-center gap-2.5 text-[13.5px] border-l-[3px] border-human-500 bg-tintgold/50 pl-3 py-2 rounded-r-sm">The same blocked task, week after week</div>
+        </div>
+      </div>
+      <div class="order-1 lg:order-2 reveal">
+        <span class="font-mono text-[12px] tracking-[.12em] uppercase text-ai-600 font-medium">Prioritize</span>
+        <h2 class="text-[clamp(24px,3vw,32px)] tracking-[-.02em] leading-tight mt-3 font-bold">One riskiest assumption. One next step. And an honest “not yet.”</h2>
+        <p class="text-muted mt-4 text-[16px]">Instead of a 40-item to-do list, you get the single weakest belief to test next — plus
+          a clear warning when you're about to scale, build, or hire too early. A named human (you)
+          decides; the system just keeps you honest.</p>
+        <div class="mt-5 inline-flex items-center gap-2 text-[13.5px] font-medium px-3.5 py-2 rounded-full bg-tintblue text-ai-600">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          Today's focus, not an overwhelming backlog
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. Company memory + provenance (the blue/gold signal) -->
+    <div class="grid lg:grid-cols-2 gap-12 items-center">
+      <div class="reveal">
+        <span class="font-mono text-[12px] tracking-[.12em] uppercase text-ai-600 font-medium">Capture → Decide</span>
+        <h2 class="text-[clamp(24px,3vw,32px)] tracking-[-.02em] leading-tight mt-3 font-bold">A company memory that compounds — and never blurs who decided what.</h2>
+        <p class="text-muted mt-4 text-[16px]">Every interview, metric, and decision is captured, sourced, and reviewable. The AI does
+          the heavy lifting in <span class="text-ai-600 font-semibold">blue</span>; the calls you
+          own are marked in <span class="text-human-600 font-semibold">gold</span>. You can inspect,
+          correct, or archive anything the system believes.</p>
+        <div class="flex gap-3 mt-5 flex-wrap">
+          <span class="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-wide px-3 py-1.5 rounded-full bg-tintblue text-ai-600 font-semibold"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> AI gathered it</span>
+          <span class="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-wide px-3 py-1.5 rounded-full bg-tintgold text-human-600 font-semibold"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> You decided it</span>
+        </div>
+      </div>
+      <!-- decision log -->
+      <div class="rounded-lg border border-line bg-white p-0 overflow-hidden shadow-soft reveal">
+        <div class="px-5 py-3 border-b border-line bg-bg2 font-mono text-[10.5px] tracking-[.1em] uppercase text-faint">Decision log</div>
+        <table class="w-full text-[13.5px]">
+          <tbody>
+            <tr class="border-b border-line">
+              <td class="px-5 py-3.5"><div class="font-medium text-ink">Narrow ICP to seed-stage SaaS</div><div class="text-faint text-[12.5px] mt-0.5">Based on 8 interviews · Jun 14</div></td>
+              <td class="px-5 py-3.5 text-right"><span class="font-mono text-[10px] uppercase tracking-wide px-2 py-0.5 rounded-full bg-tintgold text-human-600 font-semibold">You decided</span></td>
+            </tr>
+            <tr class="border-b border-line">
+              <td class="px-5 py-3.5"><div class="font-medium text-ink">Hold off on billing setup</div><div class="text-faint text-[12.5px] mt-0.5">Premature for Stage 2 · Jun 14</div></td>
+              <td class="px-5 py-3.5 text-right"><span class="font-mono text-[10px] uppercase tracking-wide px-2 py-0.5 rounded-full bg-tintblue text-ai-600 font-semibold">AI advised</span></td>
+            </tr>
+            <tr>
+              <td class="px-5 py-3.5"><div class="font-medium text-ink">Run 15 problem interviews</div><div class="text-faint text-[12.5px] mt-0.5">Next milestone · Jun 18</div></td>
+              <td class="px-5 py-3.5 text-right"><span class="font-mono text-[10px] uppercase tracking-wide px-2 py-0.5 rounded-full bg-tintgold text-human-600 font-semibold">You decided</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 4. SaaS operating backbone -->
+    <div class="grid lg:grid-cols-2 gap-12 items-center">
+      <div class="rounded-lg border border-line bg-bg2 p-7 shadow-soft order-2 lg:order-1 reveal">
+        <div class="font-mono text-[11px] tracking-[.1em] uppercase text-faint mb-4">SaaS setup · domain → billing</div>
+        <div class="grid grid-cols-2 gap-2.5 text-[13.5px]">
+          <div class="flex items-center gap-2"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#1A9E5E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Domain & DNS</div>
+          <div class="flex items-center gap-2"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#1A9E5E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Business email</div>
+          <div class="flex items-center gap-2"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#1A9E5E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> GitHub org</div>
+          <div class="flex items-center gap-2 text-muted"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#B97E22" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01" stroke-linecap="round"/></svg> Billing (Stripe)</div>
+          <div class="flex items-center gap-2 text-muted"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#B97E22" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01" stroke-linecap="round"/></svg> Product analytics</div>
+          <div class="flex items-center gap-2 text-muted"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#B97E22" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01" stroke-linecap="round"/></svg> Error monitoring</div>
+        </div>
+        <div class="mt-5 pt-4 border-t border-line grid grid-cols-4 gap-3 text-center">
+          <div><div class="text-[19px] font-extrabold tracking-tight">MRR</div><div class="text-[11px] text-faint font-mono uppercase">tracked</div></div>
+          <div><div class="text-[19px] font-extrabold tracking-tight">Churn</div><div class="text-[11px] text-faint font-mono uppercase">tracked</div></div>
+          <div><div class="text-[19px] font-extrabold tracking-tight">CAC</div><div class="text-[11px] text-faint font-mono uppercase">tracked</div></div>
+          <div><div class="text-[19px] font-extrabold tracking-tight">LTV</div><div class="text-[11px] text-faint font-mono uppercase">tracked</div></div>
+        </div>
+      </div>
+      <div class="order-1 lg:order-2 reveal">
+        <span class="font-mono text-[12px] tracking-[.12em] uppercase text-ai-600 font-medium">Operate · SaaS plugin</span>
+        <h2 class="text-[clamp(24px,3vw,32px)] tracking-[-.02em] leading-tight mt-3 font-bold">The operational backbone, from domain to billing — set up at the right time.</h2>
+        <p class="text-muted mt-4 text-[16px]">The SaaS Founder Plugin knows what a SaaS actually needs at each stage: accounts, auth,
+          hosting, billing, analytics, support — plus an account and subscription registry so nothing
+          slips. It won't push you to set up billing before anyone's agreed to pay.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ THE LOOP ============ -->
+<section class="py-[84px] bg-bg3 border-y border-line" id="loop">
+  <div class="max-w-[1180px] mx-auto px-6 text-center">
+    <span class="font-mono text-[12px] tracking-[.12em] uppercase text-ai-600 font-medium reveal block">The loop that runs your week</span>
+    <h2 class="text-[clamp(26px,3.6vw,40px)] tracking-[-.03em] leading-[1.1] mt-3.5 max-w-[20ch] mx-auto font-bold reveal">Diagnose → prioritize → execute → capture → decide. Repeat.</h2>
+    <p class="text-muted mt-4 max-w-[54ch] mx-auto text-[17px] reveal">One north star: evidence-based founder progress per week. Small, steady, honest — instead of busy.</p>
+    <ol class="grid sm:grid-cols-5 gap-3 mt-12 max-w-[900px] mx-auto reveal">
+      <li class="bg-white border border-line rounded p-5"><span class="w-9 h-9 rounded-full border border-line2 grid place-items-center mx-auto mb-3 text-ai-600 font-bold font-mono text-[14px]">1</span><b class="block text-[15px] tracking-tight">Diagnose</b><span class="text-[13px] text-muted">Where are we really?</span></li>
+      <li class="bg-white border border-line rounded p-5"><span class="w-9 h-9 rounded-full border border-line2 grid place-items-center mx-auto mb-3 text-ai-600 font-bold font-mono text-[14px]">2</span><b class="block text-[15px] tracking-tight">Prioritize</b><span class="text-[13px] text-muted">The one risk to test</span></li>
+      <li class="bg-white border border-line rounded p-5"><span class="w-9 h-9 rounded-full border border-line2 grid place-items-center mx-auto mb-3 text-ai-600 font-bold font-mono text-[14px]">3</span><b class="block text-[15px] tracking-tight">Execute</b><span class="text-[13px] text-muted">Today's honest focus</span></li>
+      <li class="bg-white border border-line rounded p-5"><span class="w-9 h-9 rounded-full border border-line2 grid place-items-center mx-auto mb-3 text-ai-600 font-bold font-mono text-[14px]">4</span><b class="block text-[15px] tracking-tight">Capture</b><span class="text-[13px] text-muted">What the evidence says</span></li>
+      <li class="bg-white border border-line rounded p-5"><span class="w-9 h-9 rounded-full border border-line2 grid place-items-center mx-auto mb-3 text-human-600 font-bold font-mono text-[14px]">5</span><b class="block text-[15px] tracking-tight">Decide</b><span class="text-[13px] text-muted">Your call, then repeat</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ EMOTIONAL LAYER ============ -->
+<section class="py-[84px]">
+  <div class="max-w-[1180px] mx-auto px-6 grid lg:grid-cols-[1fr_.85fr] gap-12 items-center">
+    <div class="reveal">
+      <span class="font-mono text-[12px] tracking-[.12em] uppercase text-ai-600 font-medium">The journey, not just the dashboard</span>
+      <h2 class="text-[clamp(24px,3vw,34px)] tracking-[-.025em] leading-tight mt-3 font-bold">Honest, but never punishing.</h2>
+      <p class="text-muted mt-4 text-[16px]">Building a startup is lonely and confusing enough. A daily greeting, today's one focus, a
+        weekly recap of what you learned, and a small-wins log keep the journey clear and motivating —
+        with a gentle nudge when you're avoiding the hard thing.</p>
+      <div class="grid grid-cols-2 gap-3 mt-6 text-[14px] font-medium">
+        <span class="px-3.5 py-2.5 rounded-sm bg-bg2 border border-line">Less confused</span>
+        <span class="px-3.5 py-2.5 rounded-sm bg-bg2 border border-line">Less alone</span>
+        <span class="px-3.5 py-2.5 rounded-sm bg-bg2 border border-line">More focused</span>
+        <span class="px-3.5 py-2.5 rounded-sm bg-bg2 border border-line">Honest about evidence</span>
+      </div>
+    </div>
+    <!-- weekly recap card -->
+    <div class="rounded-lg border border-line bg-white p-7 shadow-soft reveal">
+      <div class="flex items-center gap-3 mb-4">
+        <span class="w-10 h-10 rounded-full bg-tintblue grid place-items-center text-ai-600"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/></svg></span>
+        <div><div class="font-semibold text-[15px]">This week you learned</div><div class="font-mono text-[11px] uppercase tracking-wide text-faint">Weekly review · Jun 18</div></div>
+      </div>
+      <ul class="space-y-3 text-[14px]">
+        <li class="flex gap-2.5"><svg width="17" height="17" class="flex-none mt-0.5" viewBox="0 0 24 24" fill="none" stroke="#1A9E5E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> 3 interviews surfaced the same workaround</li>
+        <li class="flex gap-2.5"><svg width="17" height="17" class="flex-none mt-0.5" viewBox="0 0 24 24" fill="none" stroke="#1A9E5E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Confidence up 38 → 46</li>
+        <li class="flex gap-2.5"><svg width="17" height="17" class="flex-none mt-0.5" viewBox="0 0 24 24" fill="none" stroke="#B97E22" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v8M8 12h8"/></svg> Still missing: a willingness-to-pay signal</li>
+      </ul>
+      <div class="mt-5 pt-4 border-t border-line text-[13.5px] text-muted">
+        <span class="font-mono text-[10px] uppercase tracking-wide text-ai-600">Next week's focus →</span>
+        <span class="block mt-1 text-ink">Ask 5 founders to pre-commit. Watch for objections, not praise.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRICING TEASER ============ -->
+<section class="py-[84px] bg-bg3 border-y border-line" id="pricing">
+  <div class="max-w-[760px] mx-auto px-6 text-center reveal">
+    <span class="font-mono text-[12px] tracking-[.12em] uppercase text-ai-600 font-medium">Start free</span>
+    <h2 class="text-[clamp(26px,3.4vw,38px)] tracking-[-.025em] leading-[1.12] mt-3 font-bold">Run your diagnosis free. Upgrade when it's earning its keep.</h2>
+    <p class="text-muted mt-3.5 text-[17px]">The 10-minute founder health check, your stage, and your riskiest assumption — free, no card.
+      Paid unlocks the full cockpit: evidence repository, weekly reviews, the SaaS plugin, and company memory.</p>
+    <div class="flex gap-3 justify-center mt-7 flex-wrap">
+      <a href="#" class="inline-flex items-center gap-2 text-[16px] font-semibold px-6 py-3 rounded-sm bg-ai-500 text-white hover:bg-ai-600 hover:-translate-y-px hover:shadow-soft transition-all duration-200 ease-brand cursor-pointer">Run my free diagnosis
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a href="#" class="inline-flex items-center text-[16px] font-semibold px-6 py-3 rounded-sm bg-white border border-line2 hover:border-ink transition-colors cursor-pointer">See pricing</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FINAL CTA ============ -->
+<section class="py-[92px] text-center">
+  <div class="max-w-[1180px] mx-auto px-6">
+    <h2 class="text-[clamp(28px,4vw,46px)] tracking-[-.03em] leading-[1.06] max-w-[20ch] mx-auto font-extrabold reveal">From idea chaos to evidence-based momentum.</h2>
+    <p class="text-muted mt-4 max-w-[50ch] mx-auto text-[18px] reveal">Take ten quiet minutes. Find out where you really stand — and the one honest thing to do next.</p>
+    <div class="flex gap-3 justify-center mt-7 reveal">
+      <a href="#" class="inline-flex items-center gap-2 text-[16px] font-semibold px-7 py-3.5 rounded-sm bg-ai-500 text-white hover:bg-ai-600 hover:-translate-y-px hover:shadow-soft transition-all duration-200 ease-brand cursor-pointer">Start free diagnosis
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="py-12 border-t border-line bg-bg2">
+  <div class="max-w-[1180px] mx-auto px-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-5">
+    <div>
+      <span class="flex items-center gap-2.5 font-bold text-[16px] tracking-tight">
+        <span class="w-6 h-6 rounded-[6px] grid place-items-center text-white font-extrabold text-[13px]" style="background:linear-gradient(135deg,#0071E3,#6B6BFF)">A</span>
+        AI Startup OS
+      </span>
+      <p class="text-faint text-[13.5px] mt-2 max-w-[40ch]">A stage-based AI operating system for founders. Empower, not replace.</p>
+    </div>
+    <div class="flex gap-x-8 gap-y-2 flex-wrap text-[14px] text-muted">
+      <a href="#stages" class="hover:text-ink transition-colors">The 5 stages</a>
+      <a href="#features" class="hover:text-ink transition-colors">Product</a>
+      <a href="#pricing" class="hover:text-ink transition-colors">Pricing</a>
+      <a href="#" class="hover:text-ink transition-colors">Sign in</a>
+    </div>
+  </div>
+  <div class="max-w-[1180px] mx-auto px-6 mt-8 pt-6 border-t border-line flex justify-between flex-wrap gap-3 text-[13px] text-faint">
+    <span>© 2026 AISHI Lab · Two intelligences, one system.</span>
+    <span>AI for scale. Humans for judgment.</span>
+  </div>
+</footer>
+
+<script>
+  // scroll progress bar
+  const bar = document.getElementById('bar');
+  const onScroll = () => {
+    const h = document.documentElement;
+    const pct = (h.scrollTop) / (h.scrollHeight - h.clientHeight) * 100;
+    bar.style.width = pct + '%';
+  };
+  // scroll-reveal (respects reduced motion via CSS; observer is harmless)
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+    document.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  } else {
+    document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
+  }
+</script>
+</body>
+</html>

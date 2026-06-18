@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://startupos.local/schemas/knowledge-card.schema.json",
+  "title": "KnowledgeCard",
+  "description": "One original-language knowledge card for the AI Startup Operating Framework. Matches the KnowledgeCard contract in foundation.md §0.6 / contracts.json, plus a seed-time `slug`. Authoring rubric and the per-type breakdown live in step2/plan.md. All content MUST be original wording (no source-book text, diagrams, exercises, or its 20-step flowchart); `source_notes` is short provenance only.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "slug",
+    "title",
+    "card_type",
+    "stage",
+    "principle",
+    "diagnostic_rule",
+    "evidence_required",
+    "anti_pattern",
+    "suggested_actions",
+    "source_notes",
+    "confidence",
+    "expert_review_status"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Optional. DB-generated (gen_random_uuid) on insert. Omit in seed files; the loader UPSERTs on `slug`, not `id`."
+    },
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "minLength": 3,
+      "maxLength": 80,
+      "description": "Stable, human-authored kebab-case key. UNIQUE in `knowledge_cards`. The seed loader does INSERT ... ON CONFLICT (slug) DO UPDATE, so the slug must never change once shipped. Convention: <card_type-prefix>-<short-name>, e.g. 'stagedef-customer-problem-fit'."
+    },
+    "title": {
+      "type": "string",
+      "minLength": 4,
+      "maxLength": 120,
+      "description": "Short human-readable name. Original wording."
+    },
+    "card_type": {
+      "type": "string",
+      "enum": [
+        "stage_definition",
+        "stage_gate",
+        "evidence_strength",
+        "interview_rule",
+        "warning_rule",
+        "saas_ops",
+        "action_template"
+      ],
+      "description": "One of the 7 card types (CardType in contracts.json). Determines which step consumes the card; diagnosis (step4) reads only stage_definition, stage_gate, evidence_strength, warning_rule."
+    },
+    "stage": {
+      "type": ["string", "null"],
+      "enum": [
+        "idea_verification",
+        "customer_problem_fit",
+        "problem_solution_fit",
+        "product_market_fit",
+        "transition_to_scale",
+        null
+      ],
+      "description": "The stage this card applies to, or null for global/cross-stage cards (e.g. evidence_strength rungs, generic interview rules)."
+    },
+    "principle": {
+      "type": "string",
+      "minLength": 20,
+      "maxLength": 600,
+      "description": "The core idea in original, plain language: what is true and why it matters at this stage."
+    },
+    "diagnostic_rule": {
+      "type": "string",
+      "minLength": 20,
+      "maxLength": 600,
+      "description": "How the AI should APPLY this card when diagnosing or planning. Written as an actionable IF/THEN-style heuristic the model can reason over (e.g. 'If the founder claims X but has only evidence below rung N, then ...')."
+    },
+    "evidence_required": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 3, "maxLength": 240 },
+      "minItems": 0,
+      "maxItems": 12,
+      "description": "Concrete evidence that would satisfy / test this card. Reference the 1-9 evidence ladder where relevant."
+    },
+    "anti_pattern": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 600,
+      "description": "The common mistake or false-positive this card guards against. Original wording."
+    },
+    "suggested_actions": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 3, "maxLength": 240 },
+      "minItems": 1,
+      "maxItems": 12,
+      "description": "Concrete next moves a founder can take. For action_template cards these are the template's steps."
+    },
+    "source_notes": {
+      "type": "string",
+      "maxLength": 300,
+      "description": "SHORT provenance only (e.g. 'Generic lean-startup / customer-development practice; original synthesis'). Never source-book text. May be an empty string."
+    },
+    "confidence": {
+      "type": "string",
+      "enum": ["low", "medium", "high"],
+      "description": "Authoring confidence in the card's guidance."
+    },
+    "expert_review_status": {
+      "type": "string",
+      "enum": ["unreviewed", "reviewed", "approved", "disputed"],
+      "description": "Human-review state. Seed cards ship as 'unreviewed' unless an SME has signed off."
+    }
+  },
+  "$defs": {
+    "seedFile": {
+      "description": "The seed-cards file (e.g. seed-cards-sample.json) is a JSON array of objects each matching this schema. The loader validates every element against this schema before UPSERT.",
+      "type": "array",
+      "items": { "$ref": "#" }
+    }
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "$comment": "Machine-readable copy of the shared data contracts in foundation.md (0.6). Authoritative; mirror as zod schemas. Stage and enum values are fixed.",
+  "enums": {
+    "Stage": [
+      "idea_verification",
+      "customer_problem_fit",
+      "problem_solution_fit",
+      "product_market_fit",
+      "transition_to_scale"
+    ],
+    "CardType": [
+      "stage_definition",
+      "stage_gate",
+      "evidence_strength",
+      "interview_rule",
+      "warning_rule",
+      "saas_ops",
+      "action_template"
+    ],
+    "EvidenceType": [
+      "interview_note",
+      "customer_quote",
+      "metric",
+      "campaign_result",
+      "payment_signal",
+      "prototype_feedback",
+      "observation"
+    ],
+    "AssumptionStatus": ["untested", "testing", "supported", "weakened", "invalidated"],
+    "TaskStatus": ["todo", "in_progress", "done", "skipped"],
+    "DecisionType": ["pivot", "persevere", "narrow", "pause", "scale", "research"],
+    "ResearchType": ["market_map", "customer_segment", "competitor", "pricing", "channel", "technical_feasibility"],
+    "EvidenceStrengthLadder": {
+      "1": "opinion",
+      "2": "founder_intuition",
+      "3": "anecdote",
+      "4": "interview_pattern",
+      "5": "behavioral_signal",
+      "6": "prototype_commitment",
+      "7": "payment_or_signed_intent",
+      "8": "retention_or_usage_cohort",
+      "9": "repeatable_economics"
+    }
+  },
+  "contracts": {
+    "KnowledgeCard": {
+      "id": "string",
+      "title": "string",
+      "card_type": "CardType",
+      "stage": "Stage | null",
+      "principle": "string",
+      "diagnostic_rule": "string",
+      "evidence_required": "string[]",
+      "anti_pattern": "string",
+      "suggested_actions": "string[]",
+      "source_notes": "string",
+      "confidence": "low | medium | high",
+      "expert_review_status": "unreviewed | reviewed | approved | disputed"
+    },
+    "DiagnosisResult": {
+      "id": "string",
+      "startup_id": "string",
+      "current_stage": "Stage",
+      "confidence": "number (0..1)",
+      "confidence_rationale": "string",
+      "weakest_evidence": "string",
+      "riskiest_assumption": "string",
+      "next_milestone": "string",
+      "do_next": "string[]",
+      "do_not_do_yet": "string[]",
+      "stage_scores": "Record<Stage, number> (optional, 0..1)",
+      "created_at": "string (ISO)"
+    },
+    "Assumption": {
+      "id": "string",
+      "startup_id": "string",
+      "statement": "string",
+      "category": "customer | problem | solution | channel | pricing | retention | other",
+      "risk_level": "low | medium | high",
+      "status": "AssumptionStatus",
+      "linked_evidence_ids": "string[]"
+    },
+    "ActionPlanTask": {
+      "id": "string",
+      "action_plan_id": "string",
+      "title": "string",
+      "why_it_matters": "string",
+      "stage": "Stage",
+      "assumption_tested": "string",
+      "success_criteria": "string",
+      "evidence_to_collect": "string[]",
+      "timebox_days": "number",
+      "status": "TaskStatus"
+    },
+    "EvidenceItem": {
+      "id": "string",
+      "startup_id": "string",
+      "type": "EvidenceType",
+      "content": "string",
+      "linked_assumption_id": "string (optional)",
+      "strength": "number (1..9)",
+      "source": "string (optional)",
+      "captured_at": "string (ISO)"
+    },
+    "WeeklyReview": {
+      "id": "string",
+      "startup_id": "string",
+      "week_of": "string (ISO date)",
+      "what_i_did": "string",
+      "evidence_collected": "string",
+      "what_surprised_me": "string",
+      "assumption_strengthened": "string (optional)",
+      "assumption_weakened": "string (optional)",
+      "decision": "string (optional, promoted into Decision)",
+      "next_focus": "string"
+    },
+    "Decision": {
+      "id": "string",
+      "startup_id": "string",
+      "decision": "string",
+      "context": "string",
+      "rationale": "string",
+      "based_on_evidence_ids": "string[]",
+      "decision_type": "DecisionType",
+      "revisit_date": "string (optional, ISO)",
+      "created_at": "string (ISO)"
+    },
+    "ResearchReport": {
+      "id": "string",
+      "startup_id": "string",
+      "research_type": "ResearchType",
+      "research_question": "string",
+      "key_findings": "string[]",
+      "sources": "string[]",
+      "confidence": "low | medium | high",
+      "contradictions_unknowns": "string[]",
+      "implications": "string[]",
+      "recommended_next_action": "string",
+      "proposed_memory_updates": "string[]"
+    }
+  }
+}

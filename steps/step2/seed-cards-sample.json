@@ -1,0 +1,343 @@
+[
+  {
+    "slug": "stagedef-idea-verification",
+    "title": "Idea Verification — is this worth any of your time?",
+    "card_type": "stage_definition",
+    "stage": "idea_verification",
+    "principle": "At the earliest stage the only question that matters is whether a real group of people has a problem worth your attention, not whether your specific solution is good. The founder usually has an idea and a feeling; both are unproven. The work here is to convert a private hunch into a falsifiable claim about a specific customer and a specific pain, so you can decide whether to keep going.",
+    "diagnostic_rule": "Place a startup here when the founder describes a product or feature but cannot yet name a specific customer segment AND a specific painful problem in the customer's own terms. If they only have an idea, opinions, or excitement (evidence rungs 1-3) and no contact with real prospective users, the stage is idea_verification regardless of how much has been built.",
+    "evidence_required": [
+      "A one-sentence statement of who the customer is and what they are struggling with",
+      "At least a few unscripted conversations with people who resemble the target customer (rung 4 begins here)",
+      "A clear articulation of the riskiest belief the whole idea depends on"
+    ],
+    "anti_pattern": "Treating personal certainty or a polished pitch deck as validation. Building a product or writing code to 'see if people want it' before a single problem conversation has happened.",
+    "suggested_actions": [
+      "Write the idea as a single testable assumption: '<segment> struggles with <problem> often enough to seek a fix.'",
+      "List 10 people you could talk to this week who fit the segment",
+      "Run 5 short problem conversations and listen for unprompted pain, not for praise of your idea"
+    ],
+    "source_notes": "Generic lean-startup / customer-development practice; original synthesis. No source-book text.",
+    "confidence": "high",
+    "expert_review_status": "unreviewed"
+  },
+  {
+    "slug": "stagedef-customer-problem-fit",
+    "title": "Customer–Problem Fit — is the pain real, frequent, and worth paying to remove?",
+    "card_type": "stage_definition",
+    "stage": "customer_problem_fit",
+    "principle": "Customer–Problem Fit means you have credible evidence that a defined segment genuinely experiences a problem that is frequent and painful enough that they already spend time, money, or effort coping with it. The emphasis is on the problem, not the solution: you are confirming demand for a fix, not for your fix. Reaching this point means you understand the customer's world well enough to recognize a good solution when you see one.",
+    "diagnostic_rule": "Place a startup here when interviews show a consistent, repeated pattern of the same painful problem across multiple people in one segment (rung 4-5), and there is evidence the problem is currently being worked around with money, spreadsheets, or manual effort. If pain appears only when prompted, or every interviewee describes a different problem, the startup has not yet reached this stage.",
+    "evidence_required": [
+      "A recognizable pattern of the same pain described unprompted by 6+ people in one segment (rung 4)",
+      "Evidence of existing coping behavior: a current tool, workaround, or budget spent on the problem (rung 5)",
+      "Rough frequency and severity: how often the pain occurs and what it costs the customer"
+    ],
+    "anti_pattern": "Declaring problem fit from a handful of polite 'yes that sounds useful' responses, or from a segment so broad that the pain is real for no one in particular.",
+    "suggested_actions": [
+      "Cluster interview notes and count how many people raised the same problem without being led to it",
+      "For the top problem, document the current workaround and its cost",
+      "Narrow the segment until the pain is sharp and consistent within it"
+    ],
+    "source_notes": "Generic customer-development practice; original synthesis.",
+    "confidence": "high",
+    "expert_review_status": "unreviewed"
+  },
+  {
+    "slug": "stagedef-product-market-fit",
+    "title": "Product–Market Fit — are users adopting, returning, and paying on their own?",
+    "card_type": "stage_definition",
+    "stage": "product_market_fit",
+    "principle": "Product–Market Fit is reached when a real product is in customers' hands and their behavior, not their compliments, shows that it has become valuable: they come back, they use it for its intended job, and a meaningful share are willing to pay. It is a behavioral and economic milestone measured in retention and revenue, not a survey result. Before this point growth spending is premature; after it, the focus shifts to whether growth can repeat.",
+    "diagnostic_rule": "Place a startup here only when there is cohort-level evidence of retention or repeated usage over time (rung 8) for a defined segment, plus payment or strong paid intent (rung 7). If the founder claims PMF but can show only signups, traffic, or one-time trials with no return curve, do not confirm this stage and cap diagnosis confidence accordingly.",
+    "evidence_required": [
+      "A retention or repeat-usage curve that flattens rather than decaying to near zero (rung 8)",
+      "Customers paying, or a credible paid conversion from trial (rung 7)",
+      "Evidence the value is delivered for the core job, not a vanity metric like raw signups"
+    ],
+    "anti_pattern": "Mistaking a launch spike, waitlist size, or press attention for fit. Scaling paid acquisition before the retention curve proves the product holds users.",
+    "suggested_actions": [
+      "Build a simple cohort retention chart by signup week and look for a flattening tail",
+      "Separate paying, returning users from one-time or incentivized signups before judging",
+      "If retention is weak, return to problem and solution fit rather than buying more traffic"
+    ],
+    "source_notes": "Generic lean-startup / metrics practice; original synthesis.",
+    "confidence": "high",
+    "expert_review_status": "unreviewed"
+  },
+  {
+    "slug": "stagegate-idea-to-problem",
+    "title": "Gate: Idea Verification → Customer–Problem Fit",
+    "card_type": "stage_gate",
+    "stage": "idea_verification",
+    "principle": "A founder should only advance from verifying an idea to investigating problem fit once the idea has been reframed as a testable claim about a specific customer and pain, and at least a first round of real conversations has begun. The gate exists to stop founders from skipping straight to building once they feel excited.",
+    "diagnostic_rule": "Pass this gate when ALL hold: (1) the customer segment is specific, not 'everyone'; (2) the core problem is stated in the customer's words; (3) the riskiest assumption is named; (4) at least 5 unscripted problem conversations have happened (rung 4). If any are missing, the startup stays in idea_verification and the next actions target the missing item.",
+    "evidence_required": [
+      "Specific named segment (rung 2-3 acceptable to enter, but a real segment)",
+      "Problem statement in the customer's language (rung 4)",
+      "5+ problem conversations completed"
+    ],
+    "anti_pattern": "Advancing because a survey got positive scores, or because the founder is impatient to start building, while no real conversations have occurred.",
+    "suggested_actions": [
+      "Confirm the segment is narrow enough to find and talk to repeatedly",
+      "Restate the problem using phrases customers actually used",
+      "Schedule the next batch of problem conversations before moving on"
+    ],
+    "source_notes": "Original synthesis of generic stage-gating practice.",
+    "confidence": "high",
+    "expert_review_status": "unreviewed"
+  },
+  {
+    "slug": "stagegate-solution-to-pmf",
+    "title": "Gate: Problem–Solution Fit → Product–Market Fit",
+    "card_type": "stage_gate",
+    "stage": "problem_solution_fit",
+    "principle": "Moving from a validated solution concept toward product–market fit requires shipping something real and watching behavior over time. The gate prevents founders from declaring victory on the strength of demo enthusiasm or pre-orders alone; only repeated use and retention justify the shift toward growth.",
+    "diagnostic_rule": "Pass this gate when a working product (not just a prototype) is in real users' hands AND there is at least an early retention signal beyond a single session (rung 6 moving toward 8), plus some paid or strongly committed intent (rung 7). If usage is one-and-done, or the only evidence is a successful demo, the startup remains at problem_solution_fit.",
+    "evidence_required": [
+      "A shippable product used by real customers for the real job (rung 6)",
+      "Early return behavior: users coming back at least once without prompting",
+      "Payment or signed/committed intent from a subset (rung 7)"
+    ],
+    "anti_pattern": "Treating pre-orders, signups, or a great demo as proof of fit and beginning to scale acquisition before any retention curve exists.",
+    "suggested_actions": [
+      "Instrument the core action and measure repeat usage in the first weeks",
+      "Convert at least a few committed users to actual payment",
+      "Hold off on paid growth until early retention is visible"
+    ],
+    "source_notes": "Original synthesis; generic lean-startup gating.",
+    "confidence": "medium",
+    "expert_review_status": "unreviewed"
+  },
+  {
+    "slug": "evidence-rung-1-opinion",
+    "title": "Evidence rung 1 — opinion",
+    "card_type": "evidence_strength",
+    "stage": null,
+    "principle": "An opinion is the weakest form of evidence: a statement of what someone thinks should be true, with no behavior or commitment behind it. Opinions include market commentary, advice, and 'I would totally use that.' They are useful for generating hypotheses but must never be counted as validation of demand.",
+    "diagnostic_rule": "Classify a piece of evidence as rung 1 when it is a stated belief or preference with no action attached. When diagnosing, treat rung-1 evidence as zero proof of demand; if a founder's confidence rests mainly on opinions, lower the diagnosis confidence and flag the weakest evidence accordingly.",
+    "evidence_required": [
+      "A stated belief, prediction, or piece of advice with no accompanying behavior"
+    ],
+    "anti_pattern": "Counting 'people said they'd use it' as a green light. Stacking many opinions and treating the pile as if it were demand.",
+    "suggested_actions": [
+      "Turn each opinion into a question you can test with behavior",
+      "Ask what the person has actually done about the problem, not what they think of your idea"
+    ],
+    "source_notes": "Original wording of a generic evidence-strength ladder (foundation §0.5).",
+    "confidence": "high",
+    "expert_review_status": "unreviewed"
+  },
+  {
+    "slug": "evidence-rung-7-payment-or-signed-intent",
+    "title": "Evidence rung 7 — payment or signed intent",
+    "card_type": "evidence_strength",
+    "stage": null,
+    "principle": "When someone pays, pre-pays, or signs a real commitment, they convert words into a costly action — the strongest single-event signal that a problem is worth solving for them. Payment cuts through politeness because it has a price. It is strong evidence of value, though not yet of durable retention.",
+    "diagnostic_rule": "Classify evidence as rung 7 when money changes hands or a binding commitment is signed (a paid pilot, deposit, contract, or genuine purchase). Weight this far above opinions and interviews when judging problem–solution fit, but do not treat a single payment as product–market fit, which additionally requires retention (rung 8).",
+    "evidence_required": [
+      "A completed payment, deposit, pre-order, or signed agreement tied to the offering"
+    ],
+    "anti_pattern": "Counting a free signup, a 'yes I'd pay' in an interview, or a discount-driven impulse buy as if it were durable willingness to pay.",
+    "suggested_actions": [
+      "Make a small, real ask for money or commitment as part of solution testing",
+      "Record who paid, how much, and what they expected in return as evidence"
+    ],
+    "source_notes": "Original wording of a generic evidence-strength ladder.",
+    "confidence": "high",
+    "expert_review_status": "unreviewed"
+  },
+  {
+    "slug": "evidence-rung-8-retention-or-usage-cohort",
+    "title": "Evidence rung 8 — retention or usage cohort",
+    "card_type": "evidence_strength",
+    "stage": null,
+    "principle": "Retention and repeated usage measured across a cohort over time are among the strongest evidence available, because they show that value persists after the novelty fades. A group of users who keep coming back for the core job is far more meaningful than any one-time signal, including a single payment.",
+    "diagnostic_rule": "Classify evidence as rung 8 when there is cohort-level data showing users return or keep using the product over multiple periods, with a curve that flattens rather than decaying to zero. Require rung-8 evidence before confirming product_market_fit; its absence should cap any PMF claim.",
+    "evidence_required": [
+      "A cohort retention or repeat-usage curve over at least several time periods",
+      "A flattening tail rather than near-total decay"
+    ],
+    "anti_pattern": "Reading a launch-day spike or vanity totals (cumulative signups, page views) as retention. Judging retention from too short a window to see the curve flatten.",
+    "suggested_actions": [
+      "Group users by join period and chart what fraction return each later period",
+      "Compare returning, paying users against one-time signups before concluding"
+    ],
+    "source_notes": "Original wording of a generic evidence-strength ladder.",
+    "confidence": "high",
+    "expert_review_status": "unreviewed"
+  },
+  {
+    "slug": "interview-ask-about-past-behavior",
+    "title": "Interview rule — ask about the past, not the future",
+    "card_type": "interview_rule",
+    "stage": null,
+    "principle": "People are unreliable predictors of their own future behavior but fairly reliable reporters of what they have already done. The most trustworthy interview evidence comes from concrete stories about how the person handled the problem recently: what triggered it, what they tried, and what it cost them. Hypothetical questions invite hypothetical, flattering answers.",
+    "diagnostic_rule": "When weighing interview evidence, upgrade findings grounded in specific past episodes (rung 4-5) and discount answers to hypothetical or leading questions (rung 1-2). If the founder's interview notes are mostly 'would you' and 'do you think', treat the demand signal as weak.",
+    "evidence_required": [
+      "Specific recent stories of the customer encountering and handling the problem",
+      "Concrete details: when it last happened, what was tried, what it cost"
+    ],
+    "anti_pattern": "Asking 'would you use a tool that does X?' or 'do you think this is a good idea?' and recording the polite yes as demand.",
+    "suggested_actions": [
+      "Replace every 'would you' with 'tell me about the last time you...'",
+      "Probe for the specific cost in time, money, or frustration of the most recent episode",
+      "Stop pitching; let the person describe their world before you describe yours"
+    ],
+    "source_notes": "Generic customer-interview practice (problem-interview tradition); original wording. No source text reproduced.",
+    "confidence": "high",
+    "expert_review_status": "unreviewed"
+  },
+  {
+    "slug": "interview-avoid-leading-and-pitching",
+    "title": "Interview rule — don't lead the witness or pitch your idea",
+    "card_type": "interview_rule",
+    "stage": null,
+    "principle": "An interview is for learning, not for selling. The moment a founder describes their solution, the conversation tilts toward approval-seeking and the customer starts being kind instead of honest. Neutral, open questions about the customer's situation produce far more reliable signal than any reaction to a pitch. The goal is to be proven wrong cheaply, not to be told you are right.",
+    "diagnostic_rule": "Discount any 'positive' interview signal that came after the founder pitched or described the product; treat it as rung 1-2. Give weight to problems and behaviors the customer raised on their own, before the solution was mentioned (rung 4+).",
+    "evidence_required": [
+      "Problems and reactions surfaced before any pitch or solution description",
+      "Notes that record what the customer said unprompted, separated from any reaction to the idea"
+    ],
+    "anti_pattern": "Opening with the pitch, asking yes/no questions that telegraph the desired answer, and counting enthusiasm-to-be-nice as validation.",
+    "suggested_actions": [
+      "Keep the solution hidden until the end; ask about the problem first",
+      "Use open questions ('how do you handle...?') instead of yes/no questions",
+      "Separately log unprompted statements vs reactions to your idea when scoring"
+    ],
+    "source_notes": "Generic customer-interview practice; original wording.",
+    "confidence": "high",
+    "expert_review_status": "unreviewed"
+  },
+  {
+    "slug": "warning-building-before-validation",
+    "title": "Warning — building heavily before any problem validation",
+    "card_type": "warning_rule",
+    "stage": "idea_verification",
+    "principle": "Writing significant code or designing a full product before confirming the problem is the most common and most expensive early mistake. It feels like progress because output is visible, but it converts an unproven assumption into sunk cost and emotional commitment, which makes the founder less willing to hear disconfirming evidence later.",
+    "diagnostic_rule": "Raise this warning when the founder reports substantial building (a near-complete product, weeks of engineering) while their evidence about the customer and problem sits at rungs 1-3. When this mismatch appears, the diagnosis should not advance the stage on the basis of build progress, and the riskiest assumption should point back to unvalidated demand.",
+    "evidence_required": [
+      "Reported build effort that greatly exceeds the strength of demand evidence",
+      "Absence of problem conversations or paid/committed signals despite a built product"
+    ],
+    "anti_pattern": "Equating 'we shipped a lot' with 'we validated a lot.' Using building as a way to avoid the harder work of talking to customers.",
+    "suggested_actions": [
+      "Pause new feature work and run problem conversations to test the core assumption",
+      "Identify the smallest test that could invalidate the idea before building further",
+      "Reframe progress around evidence collected, not features completed"
+    ],
+    "source_notes": "Generic lean-startup caution; original wording.",
+    "confidence": "high",
+    "expert_review_status": "unreviewed"
+  },
+  {
+    "slug": "warning-pmf-claim-without-retention",
+    "title": "Warning — claiming product–market fit without retention evidence",
+    "card_type": "warning_rule",
+    "stage": "product_market_fit",
+    "principle": "Founders often declare product–market fit on the strength of signups, a launch spike, or revenue from a one-time push. Without a retention curve, none of these show that the product holds users once attention fades. Acting on a false PMF claim — by scaling acquisition — usually pours money into a leaky bucket.",
+    "diagnostic_rule": "Trigger this warning when a founder asserts PMF but the supporting evidence is limited to acquisition or one-time metrics (signups, traffic, single purchases) with no cohort retention (rung 8). In that case, cap diagnosis confidence, set the stage no higher than problem_solution_fit, and make retention the next milestone.",
+    "evidence_required": [
+      "A PMF claim unsupported by any retention or repeat-usage cohort",
+      "Reliance on signups, traffic, or one-off revenue as the main proof"
+    ],
+    "anti_pattern": "Scaling paid growth, hiring sales, or raising on a 'PMF' narrative when users do not return. Confusing a launch bump with durable demand.",
+    "suggested_actions": [
+      "Produce a cohort retention chart before making any PMF claim",
+      "Hold acquisition spend flat until the retention tail flattens",
+      "If retention is weak, revisit problem and solution fit instead of buying growth"
+    ],
+    "source_notes": "Generic lean-startup metrics caution; original wording.",
+    "confidence": "high",
+    "expert_review_status": "unreviewed"
+  },
+  {
+    "slug": "saasops-secure-the-account-registry",
+    "title": "SaaS ops — keep a single registry of accounts, owners, and MFA",
+    "card_type": "saas_ops",
+    "stage": null,
+    "principle": "Even a tiny SaaS startup quickly accumulates critical third-party accounts: hosting, domain, email, payments, analytics, auth. If knowledge of which accounts exist, who owns them, and how they are secured lives only in one founder's head, the company carries a quiet operational risk. A simple, current registry turns that risk into something manageable.",
+    "diagnostic_rule": "Surface this card when onboarding question 9 (tools and accounts) reveals scattered or unmanaged accounts, or when no record of ownership, MFA, or renewal exists. It informs the operating registry and dashboard checklist rather than the stage diagnosis; populate the accounts table from the founder's answer.",
+    "evidence_required": [
+      "A list of the critical vendor accounts the startup depends on",
+      "For each: owner, login method, whether MFA is on, renewal date, monthly cost, criticality"
+    ],
+    "anti_pattern": "Storing logins in chat messages or a single person's memory; discovering a lapsed domain or an unsecured admin account only when something breaks.",
+    "suggested_actions": [
+      "List every account the business depends on and record owner and criticality",
+      "Turn on MFA for the high-criticality accounts first",
+      "Note renewal dates and costs so nothing lapses or surprises you"
+    ],
+    "source_notes": "Generic SaaS operating hygiene; original wording. Maps to onboarding Q9 and the accounts/subscriptions registry.",
+    "confidence": "high",
+    "expert_review_status": "unreviewed"
+  },
+  {
+    "slug": "saasops-instrument-the-core-action",
+    "title": "SaaS ops — instrument the one action that represents value",
+    "card_type": "saas_ops",
+    "stage": "problem_solution_fit",
+    "principle": "Before you can judge retention or fit, you must be able to see whether users are doing the one thing the product exists to help them do. Most early SaaS teams either track nothing or drown in vanity dashboards. Identifying a single 'core action' that stands in for delivered value, and measuring it reliably, is the smallest analytics investment that pays off.",
+    "diagnostic_rule": "Recommend this when a startup approaching or claiming retention has no reliable measure of its core value-delivering action. The diagnosis should treat retention or PMF claims as unverifiable until the core action is instrumented, and may lower confidence on that basis.",
+    "evidence_required": [
+      "A named core action that represents the product delivering its main value",
+      "Reliable tracking of that action per user over time"
+    ],
+    "anti_pattern": "Tracking dozens of vanity metrics while being unable to answer 'are users getting the core value repeatedly?' Or shipping with no analytics at all.",
+    "suggested_actions": [
+      "Define the single action that best represents value delivered",
+      "Add lightweight tracking for that action per user, dated",
+      "Build a basic cohort view on it before judging retention"
+    ],
+    "source_notes": "Generic product-analytics practice; original wording.",
+    "confidence": "medium",
+    "expert_review_status": "unreviewed"
+  },
+  {
+    "slug": "action-problem-interview-sprint",
+    "title": "Action template — run a focused problem-interview sprint",
+    "card_type": "action_template",
+    "stage": "customer_problem_fit",
+    "principle": "When demand for the problem is unproven, the highest-leverage move is a short, structured batch of problem interviews aimed at one segment and one suspected pain. Concentrating the conversations in a tight window makes patterns visible and prevents the effort from dribbling out over months.",
+    "diagnostic_rule": "Offer this template when the riskiest assumption concerns whether a problem is real, frequent, and painful for a defined segment, and current evidence sits below rung 4. The generated action plan should adapt the steps below to the founder's specific segment and assumption.",
+    "evidence_required": [
+      "Interview notes from the sprint",
+      "Unprompted pain mentions counted across interviewees (rung 4)",
+      "Documented current workarounds and their costs (rung 5)"
+    ],
+    "anti_pattern": "Running endless unfocused 'coffee chats' with no target assumption, or pitching the solution instead of investigating the problem.",
+    "suggested_actions": [
+      "Pick one narrow segment and the single pain you most need to confirm",
+      "Recruit and schedule 8-10 conversations within one to two weeks",
+      "Use past-behavior questions; hide the solution until the end",
+      "After each, log unprompted pain and current workaround",
+      "Decide: does 6+/10 confirm the pain unprompted? If not, narrow or pivot the assumption"
+    ],
+    "source_notes": "Generic customer-development sprint; original wording. Mirrors the ActionPlanTask contract fields.",
+    "confidence": "high",
+    "expert_review_status": "unreviewed"
+  },
+  {
+    "slug": "action-smallest-solution-test",
+    "title": "Action template — test the solution with the smallest real commitment",
+    "card_type": "action_template",
+    "stage": "problem_solution_fit",
+    "principle": "Once a problem looks real, the cheapest way to test whether your solution matches it is to put the smallest possible version in front of customers and ask for a real commitment — time, a sign-up to a paid pilot, or money — rather than building the full product first. A genuine commitment is far more informative than approval of a mock-up.",
+    "diagnostic_rule": "Offer this template when the problem is validated (rung 4-5 present) but the solution is unproven, and the riskiest assumption concerns whether the proposed solution will actually be used and paid for. The plan should target a rung-6/7 signal with the least possible building.",
+    "evidence_required": [
+      "A concrete artifact (concierge delivery, prototype, or landing offer) put in front of real customers",
+      "A real commitment captured: usage of the core action (rung 6) or payment/signed intent (rung 7)"
+    ],
+    "anti_pattern": "Building the complete product to 'properly' test the idea, or settling for compliments on a demo with no commitment attached.",
+    "suggested_actions": [
+      "Define the smallest thing that lets a customer experience the core value",
+      "Deliver it manually if needed (concierge) rather than building automation first",
+      "Attach a real ask: a paid pilot, deposit, or commitment to use it for the real job",
+      "Measure whether they take the core action and whether they pay",
+      "Decide whether the commitment signal justifies building more"
+    ],
+    "source_notes": "Generic lean-startup MVP/concierge practice; original wording.",
+    "confidence": "high",
+    "expert_review_status": "unreviewed"
+  }
+]

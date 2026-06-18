@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://startupos/steps/step6/action-plan.schema.json",
+  "title": "GeneratedActionPlan",
+  "description": "Structured output contract for the Step 6 action-plan generator (Claude Opus, via tool use). The model emits ONLY the content fields. The server assigns task `id` and `action_plan_id`, defaults task `status` to 'todo', resolves `assumption_tested` to an assumptions.id where it matches, and sets action_plans.status='draft', riskiest_assumption_id, stage, and summary on persist. This shape maps onto the ActionPlanTask contract in step0-foundation/contracts.json — it is intentionally a subset (no server-assigned fields), NOT a divergent shape.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["plan_summary", "stage", "riskiest_assumption", "tasks"],
+  "properties": {
+    "plan_summary": {
+      "type": "string",
+      "description": "One-paragraph framing of the whole plan: the stage, the assumption it tests, and what success looks like. Persisted to action_plans.summary.",
+      "minLength": 20,
+      "maxLength": 1200
+    },
+    "stage": {
+      "type": "string",
+      "description": "The stage this plan targets. MUST equal the DiagnosisResult.current_stage; the server rejects a mismatch.",
+      "enum": [
+        "idea_verification",
+        "customer_problem_fit",
+        "problem_solution_fit",
+        "product_market_fit",
+        "transition_to_scale"
+      ]
+    },
+    "riskiest_assumption": {
+      "type": "string",
+      "description": "The single riskiest assumption this plan is designed to test, restated in the model's words. Used to confirm alignment with the diagnosis; the persisted FK action_plans.riskiest_assumption_id is set server-side from the diagnosis's high-risk assumption.",
+      "minLength": 5,
+      "maxLength": 600
+    },
+    "tasks": {
+      "type": "array",
+      "description": "3 to 6 timeboxed, evidence-generating tasks. Each tests an assumption and names the evidence it will produce.",
+      "minItems": 3,
+      "maxItems": 6,
+      "items": { "$ref": "#/$defs/GeneratedTask" }
+    }
+  },
+  "$defs": {
+    "GeneratedTask": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Content fields of an ActionPlanTask. Server adds: id, action_plan_id, status='todo'.",
+      "required": [
+        "title",
+        "why_it_matters",
+        "stage",
+        "assumption_tested",
+        "success_criteria",
+        "evidence_to_collect",
+        "timebox_days"
+      ],
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "Short, action-oriented task name (a verb phrase). E.g. 'Run 10 problem interviews with high-fit SaaS founders'.",
+          "minLength": 4,
+          "maxLength": 140
+        },
+        "why_it_matters": {
+          "type": "string",
+          "description": "Why this task matters for the diagnosed stage and the riskiest assumption. Plain language for the founder.",
+          "minLength": 10,
+          "maxLength": 600
+        },
+        "stage": {
+          "type": "string",
+          "description": "MUST equal the plan stage / DiagnosisResult.current_stage. Server rejects any task with a different stage.",
+          "enum": [
+            "idea_verification",
+            "customer_problem_fit",
+            "problem_solution_fit",
+            "product_market_fit",
+            "transition_to_scale"
+          ]
+        },
+        "assumption_tested": {
+          "type": "string",
+          "description": "The assumption this task tests. Restate the riskiest assumption (or a directly adjacent, stage-gating one). At persist the server replaces this with the matching assumptions.id when it resolves; otherwise the text is kept (the contract allows assumption id OR text).",
+          "minLength": 5,
+          "maxLength": 600
+        },
+        "success_criteria": {
+          "type": "string",
+          "description": "An observable, quantified bar that says whether the assumption got stronger or weaker. E.g. 'At least 6/10 interviewees describe the pain unprompted; at least 3 have built a workaround.'",
+          "minLength": 10,
+          "maxLength": 600
+        },
+        "evidence_to_collect": {
+          "type": "array",
+          "description": "Concrete evidence artifacts to capture, phrased so they map to the EvidenceItem types (interview_note, customer_quote, metric, campaign_result, payment_signal, prototype_feedback, observation). Feeds the Step 7 evidence-capture form.",
+          "minItems": 1,
+          "maxItems": 6,
+          "items": { "type": "string", "minLength": 3, "maxLength": 200 }
+        },
+        "timebox_days": {
+          "type": "integer",
+          "description": "How many days this task should take. Keep it small and real for an early-stage founder.",
+          "minimum": 1,
+          "maximum": 30
+        }
+      }
+    }
+  }
+}
